@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gourmet Haven | Fine Dining</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-dark: #b8941f;
+            --black: #0a0a0a;
+            --black-light: #111111;
+            --gray: #888888;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           FAST PRELOADER - 0.5s Only
+           ============================================ */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-text {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ============================================
+           NAVBAR - CLEAN & FAST
+           ============================================ */
+        .navbar {
+            background: rgba(10, 10, 10, 0.98);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .navbar.scrolled {
+            padding: 0.6rem 0;
+            background: rgba(5, 5, 5, 0.99);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--gold) !important;
+            font-weight: 700;
+        }
+
+        /* Mobile Menu Button - Visible */
+        .navbar-toggler {
+            border: 2px solid var(--gold);
+            padding: 0.4rem 0.6rem;
+            background: transparent;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .toggler-icon {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--gold);
+            margin: 6px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-toggler[aria-expanded="true"] .toggler-icon:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .navbar-toggler[aria-expanded="true"] .toggler-icon:nth-child(2) {
+            opacity: 0;
+        }
+
+        .navbar-toggler[aria-expanded="true"] .toggler-icon:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .nav-link {
+            color: var(--gray) !important;
+            font-weight: 500;
+            margin: 0 0.8rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            padding: 0.5rem 0 !important;
+        }
+
+        .nav-link:hover {
+            color: var(--gold) !important;
+        }
+
+        .btn-reserve {
+            background: var(--gold);
+            color: var(--black) !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-reserve:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Menu */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: var(--black-light);
+                padding: 1rem;
+                border-radius: 10px;
+                margin-top: 1rem;
+                border: 1px solid rgba(212, 175, 55, 0.2);
+            }
+
+            .nav-link {
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+                padding: 0.8rem 0 !important;
+            }
+
+            .nav-link:last-child {
+                border-bottom: none;
+            }
+
+            .btn-reserve {
+                margin-top: 0.5rem;
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* ============================================
+           HERO SECTION - OPTIMIZED
+           ============================================ */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1200&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.2rem;
+            border: 1px solid var(--gold);
+            border-radius: 50px;
+            color: var(--gold);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title span {
+            color: var(--gold);
+        }
+
+        .hero-text {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--black);
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+            color: var(--black);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid var(--gold);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .stat h3 {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .stat p {
+            color: var(--gray);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        /* Hero Card */
+        .hero-card {
+            background: var(--black-light);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .hero-card-img {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .hero-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-card-body {
+            padding: 1.5rem;
+        }
+
+        .hero-card-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-card-price {
+            color: var(--gold);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* ============================================
+           SECTIONS - CLEAN & FAST
+           ============================================ */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-label {
+            color: var(--gold);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            max-width: 500px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+        }
+
+        /* ============================================
+           FEATURE CARDS
+           ============================================ */
+        .feature-card {
+            background: var(--black-light);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 15px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            font-size: 1.8rem;
+            color: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .feature-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* ============================================
+           MENU CARDS
+           ============================================ */
+        .menu-card {
+            background: var(--black-light);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .menu-card-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-card:hover .menu-card-img img {
+            transform: scale(1.05);
+        }
+
+        .menu-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #e74c3c;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .menu-card-body {
+            padding: 1.3rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .menu-card-text {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .menu-price {
+            color: var(--gold);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .btn-sm {
+            padding: 0.4rem 1rem;
+            font-size: 0.75rem;
+        }
+
+        /* ============================================
+           CHEF CARDS
+           ============================================ */
+        .chef-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            background: var(--black-light);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .chef-img {
+            height: 320px;
+            overflow: hidden;
+        }
+
+        .chef-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .chef-info {
+            padding: 1.2rem;
+            text-align: center;
+        }
+
+        .chef-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .chef-role {
+            color: var(--gold);
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .chef-social {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .chef-social a {
+            width: 35px;
+            height: 35px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .chef-social a:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* ============================================
+           RESERVATION FORM
+           ============================================ */
+        .reservation {
+            background: var(--black-light);
+        }
+
+        .reservation-form {
+            background: var(--black);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-control {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: white;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-control:focus {
+            background: rgba(255,255,255,0.08);
+            border-color: var(--gold);
+            color: white;
+            box-shadow: none;
+        }
+
+        .form-control::placeholder {
+            color: var(--gray);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23d4af37' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+        }
+
+        select.form-control option {
+            background: var(--black);
+            color: white;
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* ============================================
+           TESTIMONIALS
+           ============================================ */
+        .testimonial-card {
+            background: var(--black-light);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .testimonial-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            margin: 0 auto 1rem;
+            overflow: hidden;
+        }
+
+        .testimonial-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-text {
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .testimonial-role {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .stars {
+            color: var(--gold);
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background: var(--black);
+            padding: 4rem 0 1.5rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-text {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-social a:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-contact li {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+        }
+
+        .footer-contact i {
+            color: var(--gold);
+            margin-top: 0.3rem;
+            font-size: 0.9rem;
+            width: 16px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            padding-top: 1.5rem;
+            margin-top: 3rem;
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 768px) {
+            .hero {
+                text-align: center;
+                padding-top: 100px;
+            }
+
+            .hero-stats {
+                justify-content: center;
+                gap: 2rem;
+            }
+
+            .hero-card {
+                margin-top: 2rem;
+            }
+
+            section {
+                padding: 3rem 0;
+            }
+
+            .reservation-form {
+                padding: 1.5rem;
+            }
+
+            .chef-img {
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn-primary, .btn-outline {
+                width: 100%;
+                margin-right: 0;
+                text-align: center;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Fast Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-text">Gourmet Haven</div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Gourmet Haven</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#chefs">Chefs</a></li>
+                </ul>
+                <a href="#reservation" class="btn btn-reserve">Book Table</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <div class="hero-badge">
+                            <i class="fas fa-star"></i> Michelin Star Restaurant
+                        </div>
+                        <h1 class="hero-title">Taste the <span>Extraordinary</span></h1>
+                        <p class="hero-text">Experience culinary excellence where every dish tells a story. Award-winning chefs and premium ingredients await.</p>
+                        <div>
+                            <a href="#menu" class="btn btn-primary">Explore Menu</a>
+                            <a href="#reservation" class="btn btn-outline">Book Table</a>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat">
+                                <h3>15+</h3>
+                                <p>Years Exp.</p>
+                            </div>
+                            <div class="stat">
+                                <h3>50+</h3>
+                                <p>Chefs</p>
+                            </div>
+                            <div class="stat">
+                                <h3>100K+</h3>
+                                <p>Guests</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-card mt-4 mt-lg-0">
+                        <div class="hero-card-img">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Dish" loading="lazy">
+                        </div>
+                        <div class="hero-card-body">
+                            <h4 class="hero-card-title">Truffle Wagyu</h4>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="hero-card-price">$145</span>
+                                <button class="btn btn-sm btn-outline">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Why Choose Us</span>
+                <h2 class="section-title">The Gourmet Experience</h2>
+                <p class="section-subtitle">Discover what makes us special</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-utensils"></i></div>
+                        <h4>Master Chefs</h4>
+                        <p>World-renowned culinary experts</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                        <h4>Fresh Ingredients</h4>
+                        <p>Locally sourced premium quality</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-wine-glass"></i></div>
+                        <h4>Fine Wines</h4>
+                        <p>Curated vintage collection</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-concierge-bell"></i></div>
+                        <h4>Luxury Service</h4>
+                        <p>Impeccable hospitality</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" style="background: #050505;">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Our Menu</span>
+                <h2 class="section-title">Culinary Masterpieces</h2>
+                <p class="section-subtitle">Each dish crafted with passion</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="menu-card">
+                        <div class="menu-card-img">
+                            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=80" alt="Steak" loading="lazy">
+                            <span class="menu-badge">POPULAR</span>
+                        </div>
+                        <div class="menu-card-body">
+                            <h4 class="menu-card-title">Wagyu A5 Steak</h4>
+                            <p class="menu-card-text">Premium Japanese Wagyu with truffle butter</p>
+                            <div class="menu-card-footer">
+                                <span class="menu-price">$145</span>
+                                <button class="btn btn-sm btn-outline" onclick="addToCart(this)">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="menu-card">
+                        <div class="menu-card-img">
+                            <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80" alt="Pasta" loading="lazy">
+                        </div>
+                        <div class="menu-card-body">
+                            <h4 class="menu-card-title">Lobster Linguine</h4>
+                            <p class="menu-card-text">Fresh lobster with handmade pasta</p>
+                            <div class="menu-card-footer">
+                                <span class="menu-price">$68</span>
+                                <button class="btn btn-sm btn-outline" onclick="addToCart(this)">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="menu-card">
+                        <div class="menu-card-img">
+                            <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&q=80" alt="Salmon" loading="lazy">
+                        </div>
+                        <div class="menu-card-body">
+                            <h4 class="menu-card-title">Pan-Seared Salmon</h4>
+                            <p class="menu-card-text">Atlantic salmon with lemon butter</p>
+                            <div class="menu-card-footer">
+                                <span class="menu-price">$52</span>
+                                <button class="btn btn-sm btn-outline" onclick="addToCart(this)">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="menu-card">
+                        <div class="menu-card-img">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80" alt="Pizza" loading="lazy">
+                        </div>
+                        <div class="menu-card-body">
+                            <h4 class="menu-card-title">Truffle Pizza</h4>
+                            <p class="menu-card-text">Wood-fired with black truffle</p>
+                            <div class="menu-card-footer">
+                                <span class="menu-price">$38</span>
+                                <button class="btn btn-sm btn-outline" onclick="addToCart(this)">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="menu-card">
+                        <div class="menu-card-img">
+                            <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&q=80" alt="Cocktail" loading="lazy">
+                            <span class="menu-badge">NEW</span>
+                        </div>
+                        <div class="menu-card-body">
+                            <h4 class="menu-card-title">Golden Elixir</h4>
+                            <p class="menu-card-text">Signature cocktail with gold flakes</p>
+                            <div class="menu-card-footer">
+                                <span class="menu-price">$45</span>
+                                <button class="btn btn-sm btn-outline" onclick="addToCart(this)">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="menu-card">
+                        <div class="menu-card-img">
+                            <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=80" alt="Dessert" loading="lazy">
+                        </div>
+                        <div class="menu-card-body">
+                            <h4 class="menu-card-title">Chocolate Fondant</h4>
+                            <p class="menu-card-text">Molten center with vanilla ice cream</p>
+                            <div class="menu-card-footer">
+                                <span class="menu-price">$24</span>
+                                <button class="btn btn-sm btn-outline" onclick="addToCart(this)">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chefs -->
+    <section id="chefs">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Our Team</span>
+                <h2 class="section-title">Meet Our Chefs</h2>
+                <p class="section-subtitle">Culinary artists behind our dishes</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="chef-card">
+                        <div class="chef-img">
+                            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&q=80" alt="Chef" loading="lazy">
+                        </div>
+                        <div class="chef-info">
+                            <h4 class="chef-name">Marco Rossi</h4>
+                            <p class="chef-role">Executive Chef</p>
+                            <div class="chef-social">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="chef-card">
+                        <div class="chef-img">
+                            <img src="https://images.unsplash.com/photo-1583394293214-28ez8ac94e4a?w=400&q=80" alt="Chef" loading="lazy">
+                        </div>
+                        <div class="chef-info">
+                            <h4 class="chef-name">Sarah Chen</h4>
+                            <p class="chef-role">Pastry Chef</p>
+                            <div class="chef-social">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="chef-card">
+                        <div class="chef-img">
+                            <img src="https://images.unsplash.com/photo-1566554273541-37a9ca77b91f?w=400&q=80" alt="Chef" loading="lazy">
+                        </div>
+                        <div class="chef-info">
+                            <h4 class="chef-name">Antonio Bianchi</h4>
+                            <p class="chef-role">Sous Chef</p>
+                            <div class="chef-social">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation -->
+    <section id="reservation" class="reservation">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Reservations</span>
+                <h2 class="section-title">Book Your Table</h2>
+                <p class="section-subtitle">Reserve your spot today</p>
+            </div>
+            <div class="reservation-form">
+                <form id="bookingForm">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="email" class="form-control" placeholder="Email" required>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="tel" class="form-control" placeholder="Phone" required>
+                        </div>
+                        <div class="col-md-6">
+                            <select class="form-control" required>
+                                <option value="">Guests</option>
+                                <option value="1">1 Person</option>
+                                <option value="2">2 People</option>
+                                <option value="3">3 People</option>
+                                <option value="4">4 People</option>
+                                <option value="5">5+ People</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="time" class="form-control" required>
+                        </div>
+                        <div class="col-12">
+                            <textarea class="form-control" placeholder="Special Requests"></textarea>
+                        </div>
+                        <div class="col-12 text-center mt-3">
+                            <button type="submit" class="btn btn-primary" style="min-width: 200px;">
+                                <i class="fas fa-calendar-check me-2"></i>Book Now
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section style="background: #0a0a0a;">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Testimonials</span>
+                <h2 class="section-title">What Guests Say</h2>
+                <p class="section-subtitle">Real reviews from our customers</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-img">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80" alt="Customer" loading="lazy">
+                        </div>
+                        <p class="testimonial-text">"Absolutely divine experience! The Wagyu steak melted in my mouth. Best restaurant in the city!"</p>
+                        <h4 class="testimonial-author">James Wilson</h4>
+                        <p class="testimonial-role">Food Critic</p>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-img">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80" alt="Customer" loading="lazy">
+                        </div>
+                        <p class="testimonial-text">"We celebrated our anniversary here and it was magical. The ambiance and food were perfect!"</p>
+                        <h4 class="testimonial-author">Emily Roberts</h4>
+                        <p class="testimonial-role">Regular Customer</p>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-img">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&q=80" alt="Customer" loading="lazy">
+                        </div>
+                        <p class="testimonial-text">"As a chef myself, I'm incredibly picky. But Gourmet Haven exceeded all my expectations!"</p>
+                        <h4 class="testimonial-author">Michael Chang</h4>
+                        <p class="testimonial-role">Executive Chef</p>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="footer-brand">Gourmet Haven</h3>
+                    <p class="footer-text">Experience the finest culinary journey where passion meets perfection.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#chefs">Chefs</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Private Dining</a></li>
+                        <li><a href="#">Catering</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="#">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact" style="list-style: none; padding: 0;">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Gourmet St, NYC</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> hello@gourmethaven.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sun: 11AM - 11PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Gourmet Haven. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Lightweight JavaScript -->
+    <script>
+        // Fast Preloader - Only 500ms
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 500);
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scroll + Close Mobile Menu
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                    // Close mobile menu
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                    }
+                }
+            });
+        });
+
+        // Form Submit
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! Your reservation has been received.');
+            this.reset();
+        });
+
+        // Add to Cart Simple
+        function addToCart(btn) {
+            const originalText = btn.textContent;
+            btn.textContent = 'Added!';
+            btn.style.background = '#28a745';
+            btn.style.color = 'white';
+            btn.style.borderColor = '#28a745';
+
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = 'transparent';
+                btn.style.color = 'var(--gold)';
+                btn.style.borderColor = 'var(--gold)';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
